@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Outfit", system-ui, -apple-system, sans-serif;
+
+  --color-sand: #F4F1EA;
+  --color-pine: #243028;
+  --color-ochre: #B45309;
+  --color-stone: #E2DDD2;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F4F1EA;
+    color: #243028;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: #F4F1EA;
+    color: #243028;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: var(--font-serif);
+    font-weight: 500;
+  }
+}
+
+/* Accent / Numeric tabular styling using Outfit Medium */
+.font-metric {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial Keyframes */
+@keyframes fadeUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mistDrift {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes modalReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes drawerSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes priceHighlight {
+  0% {
+    color: #B45309;
+    transform: scale(1.04);
+  }
+  100% {
+    color: #243028;
+    transform: scale(1);
+  }
+}
+
+@keyframes gentleBeacon {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.35);
+  }
+}
+
+.animate-hero-in {
+  opacity: 0;
+  animation: fadeUpIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-mist-drift {
+  animation: mistDrift 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-modal-in {
+  animation: modalReveal 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-drawer-in {
+  animation: drawerSlide 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-price-pop {
+  animation: priceHighlight 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-beacon {
+  animation: gentleBeacon 2.6s ease-in-out infinite;
+}
+
+/* Custom range slider anchored strictly to the 4-color palette */
+input[type="range"].terrastay-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: #E2DDD2;
+  outline: none;
+}
+
+input[type="range"].terrastay-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #B45309;
+  border: 2px solid #F4F1EA;
+  box-shadow: 0 1px 4px rgba(36, 48, 40, 0.25);
+  cursor: pointer;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+input[type="range"].terrastay-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].terrastay-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #B45309;
+  border: 2px solid #F4F1EA;
+  box-shadow: 0 1px 4px rgba(36, 48, 40, 0.25);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-in,
+  .animate-mist-drift,
+  .animate-modal-in,
+  .animate-drawer-in,
+  .animate-price-pop,
+  .animate-beacon {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
